@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>流热实验室 · 把流体和传热玩明白</title>
+  <meta name="description" content="给工科生的流体力学与传热学可视化启蒙实验室：拖一拖滑块，看管道里的流体加速、压降，以及热量怎样穿过不同的墙。">
+  <meta name="theme-color" content="#07111f">
+  <meta property="og:title" content="流热实验室 · 把流体和传热玩明白">
+  <meta property="og:description" content="两个不用怕公式的可视化小实验：变窄的管道里流体为什么会加速？热量穿墙时在经历什么？">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://a12ji2026.github.io/flow-heat-lab/">
+  <meta property="og:image" content="https://a12ji2026.github.io/flow-heat-lab/preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="流热实验室：把流体玩起来，把热量看明白">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:image" content="https://a12ji2026.github.io/flow-heat-lab/preview.png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="ambient ambient--fluid" aria-hidden="true"></div>
+  <div class="ambient ambient--heat" aria-hidden="true"></div>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="流热实验室首页">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="brand-text">
+          <strong>流热实验室</strong>
+          <small>FLOW / HEAT LAB</small>
+        </span>
+      </a>
+      <nav class="nav" aria-label="主导航">
+        <a href="#fluid"><span class="nav-dot nav-dot--fluid"></span>流体实验</a>
+        <a href="#heat"><span class="nav-dot nav-dot--heat"></span>传热实验</a>
+        <a href="#facts">冷知识</a>
+      </nav>
+      <a class="header-link" href="https://github.com/A12JI2026/flow-heat-lab" target="_blank" rel="noreferrer">
+        GitHub <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero container" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span>给工科生的可视化启蒙 · 零基础可玩</p>
+        <h1 id="hero-title">把<span class="hl hl--fluid">流体</span>玩起来，<br>把<span class="hl hl--heat">热量</span>看明白。</h1>
+        <p class="hero-lead">不用先会解偏微分方程。拖一拖滑块，就能看见：管道一窄，水为什么加速？墙一厚，热量为什么更难穿过去？</p>
+        <div class="hero-actions">
+          <a class="btn btn--fluid" href="#fluid">开始玩流体 <span aria-hidden="true">↓</span></a>
+          <a class="btn btn--ghost" href="#heat">去看热量穿墙 <span aria-hidden="true">→</span></a>
+        </div>
+        <ul class="hero-meta" aria-label="站点特点">
+          <li><strong>2</strong> 个实时实验</li>
+          <li><strong>0</strong> 个先修要求</li>
+          <li><strong>≈5</strong> 分钟上手</li>
+        </ul>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <div class="hero-glow hero-glow--fluid"></div>
+        <div class="hero-glow hero-glow--heat"></div>
+        <div class="hero-ring"></div>
+        <div class="hero-ring hero-ring--small"></div>
+        <div class="formula-card formula-card--1">
+          <span class="formula-kicker"><i class="nav-dot nav-dot--fluid"></i>FLUID · 连续性</span>
+          <strong>A₁v₁ = A₂v₂</strong>
+        </div>
+        <div class="formula-card formula-card--2">
+          <span class="formula-kicker"><i class="nav-dot nav-dot--fluid"></i>FLUID · 伯努利</span>
+          <strong>p + ½ρv² = 常量</strong>
+        </div>
+        <div class="formula-card formula-card--3">
+          <span class="formula-kicker"><i class="nav-dot nav-dot--heat"></i>HEAT · 傅里叶</span>
+          <strong>q″ = k ΔT / L</strong>
+        </div>
+        <div class="formula-card formula-card--4">
+          <span class="formula-kicker"><i class="nav-dot nav-dot--heat"></i>HEAT · 热阻</span>
+          <strong>R″ = L / k</strong>
+        </div>
+        <div class="hero-stamp">
+          <span>好奇</span><strong>加载中</strong><span>NO PREREQ</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="formula-ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>A₁v₁ = A₂v₂</span><i>✦</i><span>p + ½ρv² + ρgh = 常量</span><i>✦</i><span>q″ = k ΔT / L</span><i>✦</i><span>R″ = L / k</span><i>✦</i><span>Re = ρvD / μ</span><i>✦</i><span>Φ = kAΔT / δ</span><i>✦</i>
+        <span>A₁v₁ = A₂v₂</span><i>✦</i><span>p + ½ρv² + ρgh = 常量</span><i>✦</i><span>q″ = k ΔT / L</span><i>✦</i><span>R″ = L / k</span><i>✦</i><span>Re = ρvD / μ</span><i>✦</i><span>Φ = kAΔT / δ</span><i>✦</i>
+      </div>
+    </div>
+
+    <section class="section container" id="fluid" aria-labelledby="fluid-title">
+      <header class="section-head">
+        <div class="section-tag section-tag--fluid"><span>01</span> FLUID MECHANICS · 流体力学</div>
+        <h2 id="fluid-title">管道一窄，<br class="mobile-break">水为什么跑得更快？</h2>
+        <p>先别急着背公式。把下面的“喉部”捏窄一点，看看水流和压力会怎么变化。</p>
+      </header>
+
+      <article class="lab lab--fluid" aria-labelledby="flowLabTitle">
+        <div class="lab-bar">
+          <span class="experiment-tag"><i class="live-dot"></i>EXPERIMENT 01</span>
+          <span class="lab-context">理想流体 · 定常 · 不可压缩</span>
+        </div>
+        <h3 class="sr-only" id="flowLabTitle">变截面管道流速与压力实验</h3>
+
+        <div class="flow-view">
+          <canvas id="flowCanvas" role="img" aria-describedby="flowCanvasDesc">你的浏览器不支持 Canvas。</canvas>
+          <span class="flow-tag flow-tag--inlet">入口 <b>A₁</b></span>
+          <span class="flow-tag flow-tag--throat">喉部 <b>A₂</b></span>
+          <span class="flow-direction">水流方向 <span aria-hidden="true">→</span></span>
+        </div>
+        <p id="flowCanvasDesc" class="sr-only">一段由宽变窄再变宽的管道，蓝色粒子表示流体质点；喉部越窄，粒子穿过喉部的速度越快。</p>
+
+        <div class="lab-body">
+          <div class="control-panel">
+            <p class="panel-label">调节参数 <span>DRAG ME</span></p>
+            <div class="control">
+              <div class="control-head">
+                <label for="areaInput">喉部截面积 A₂ / A₁</label>
+                <output id="areaOut" for="areaInput">0.45×</output>
+              </div>
+              <input id="areaInput" class="range range--fluid" type="range" min="0.25" max="1" step="0.05" value="0.45">
+              <div class="range-legend"><span>更窄</span><span>和入口一样宽</span></div>
+            </div>
+            <div class="control">
+              <div class="control-head">
+                <label for="speedInput">入口流速 v₁</label>
+                <output id="speedOut" for="speedInput">2.0 m/s</output>
+              </div>
+              <input id="speedInput" class="range range--fluid" type="range" min="1" max="6" step="0.1" value="2">
+              <div class="range-legend"><span>慢悠悠</span><span>有点急</span></div>
+            </div>
+          </div>
+
+          <div class="readout-panel">
+            <p class="panel-label">实时读数 <span>LIVE DATA</span></p>
+            <div class="readouts">
+              <div class="readout readout--fluid">
+                <span class="readout-label">喉部速度 v₂</span>
+                <span class="readout-value"><b id="v2Out">4.4</b><small>m/s</small></span>
+                <span class="readout-note" id="v2Note">入口的 2.2 倍</span>
+              </div>
+              <div class="readout readout--fluid">
+                <span class="readout-label">压力下降 p₁ − p₂</span>
+                <span class="readout-value"><b id="dpOut">7.9</b><small>kPa</small></span>
+                <span class="readout-note">按伯努利方程估算</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="formula-strip">
+          <div class="formula-chip"><span>连续性方程</span><b>A₁v₁ = A₂v₂</b></div>
+          <div class="formula-chip"><span>伯努利方程 · 同一水平流线</span><b>p + ½ρv² = 常量</b></div>
+        </div>
+
+        <details class="deep-dive">
+          <summary><span>公式在说什么？点开看人话版</span><span class="plus" aria-hidden="true">＋</span></summary>
+          <div class="deep-body">
+            <p><b>连续性：</b>水进多少，就得出多少。管子变窄，截面积 A 变小，速度 v 就得变大，所以 A₁v₁ = A₂v₂。</p>
+            <p><b>伯努利：</b>沿同一流线，压力能、动能和势能可以互相转换。速度变大，压力通常就变小，所以喉部会“吸”。</p>
+            <p class="fine-print">这里假设水不可压缩、不带黏性、流动定常且在同一高度。真实管道里还会有摩擦损失；先把最干净的模型想明白，再去加难度。</p>
+          </div>
+        </details>
+
+        <button class="try-note" type="button" id="flowTryBtn">
+          <span aria-hidden="true">⌁</span>
+          <span><b>试试看：</b>把截面积比拖到 0.25，看看喉部速度变成入口的几倍？</span>
+        </button>
+      </article>
+    </section>
+
+    <section class="section container" id="heat" aria-labelledby="heat-title">
+      <header class="section-head">
+        <div class="section-tag section-tag--heat"><span>02</span> HEAT TRANSFER · 传热学</div>
+        <h2 id="heat-title">墙的另一边，<br class="mobile-break">热量在偷偷赶路。</h2>
+        <p>换一种材料，再把墙加厚。看看热量穿过这面墙的速度，会发生什么？</p>
+      </header>
+
+      <article class="lab lab--heat" aria-labelledby="heatLabTitle">
+        <div class="lab-bar">
+          <span class="experiment-tag"><i class="live-dot"></i>EXPERIMENT 02</span>
+          <span class="lab-context">一维平壁 · 稳态导热 · 无内热源</span>
+        </div>
+        <h3 class="sr-only" id="heatLabTitle">不同材料与厚度的平壁导热实验</h3>
+
+        <div class="heat-view">
+          <canvas id="heatCanvas" role="img" aria-describedby="heatCanvasDesc">你的浏览器不支持 Canvas。</canvas>
+        </div>
+        <p id="heatCanvasDesc" class="sr-only">一个从热侧到冷侧的平壁温度分布示意图：热流穿过墙体，材料导热能力越强、墙越薄、温差越大，热流密度越高。</p>
+
+        <div class="lab-body">
+          <div class="control-panel">
+            <p class="panel-label">调节参数 <span>DRAG ME</span></p>
+            <div class="control control--select">
+              <label class="control-head" for="materialSelect">墙的材料 <span class="text-soft">导热系数 k</span></label>
+              <div class="select-wrap">
+                <select id="materialSelect">
+                  <option value="copper">铜 · 398 W/(m·K)</option>
+                  <option value="aluminum">铝 · 237 W/(m·K)</option>
+                  <option value="steel">钢 · 45 W/(m·K)</option>
+                  <option value="glass" selected>玻璃 · 1.0 W/(m·K)</option>
+                  <option value="wood">木材 · 0.15 W/(m·K)</option>
+                  <option value="foam">保温泡沫 · 0.04 W/(m·K)</option>
+                </select>
+              </div>
+              <p class="material-note" id="materialNote">玻璃的导热能力比金属弱得多。</p>
+            </div>
+            <div class="control">
+              <div class="control-head">
+                <label for="thickInput">墙厚 L</label>
+                <output id="thickOut" for="thickInput">0.10 m</output>
+              </div>
+              <input id="thickInput" class="range range--heat" type="range" min="0.02" max="0.4" step="0.01" value="0.1">
+              <div class="range-legend"><span>薄</span><span>厚</span></div>
+            </div>
+            <div class="control">
+              <div class="control-head">
+                <label for="tempInput">两侧温差 ΔT = T<sub>热</sub> − T<sub>冷</sub></label>
+                <output id="tempOut" for="tempInput">60 K</output>
+              </div>
+              <input id="tempInput" class="range range--heat" type="range" min="10" max="200" step="5" value="60">
+              <div class="range-legend"><span>10 K</span><span>200 K</span></div>
+            </div>
+          </div>
+
+          <div class="readout-panel">
+            <p class="panel-label">实时读数 <span>LIVE DATA</span></p>
+            <div class="readouts readouts--three">
+              <div class="readout readout--heat readout--wide">
+                <span class="readout-label">热流密度 q″ = k ΔT / L</span>
+                <span class="readout-value"><b id="fluxOut">600</b><small id="fluxUnit">W/m²</small></span>
+                <span class="readout-note" id="fluxNote">每平方米每秒通过 600 J 的热量</span>
+              </div>
+              <div class="readout readout--heat">
+                <span class="readout-label">单位面积热阻 R″</span>
+                <span class="readout-value"><b id="resistanceOut">0.1</b><small>m²·K/W</small></span>
+              </div>
+              <div class="readout readout--heat">
+                <span class="readout-label">导热系数 k</span>
+                <span class="readout-value"><b id="kOut">1.0</b><small>W/(m·K)</small></span>
+                <span class="readout-note" id="materialNameOut">玻璃</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="formula-strip">
+          <div class="formula-chip"><span>傅里叶定律 · 一维稳态</span><b>q″ = k ΔT / L</b></div>
+          <div class="formula-chip"><span>热阻 · 串联时可以直接相加</span><b>R″ = L / k</b></div>
+        </div>
+
+        <details class="deep-dive">
+          <summary><span>公式在说什么？点开看人话版</span><span class="plus" aria-hidden="true">＋</span></summary>
+          <div class="deep-body">
+            <p><b>傅里叶定律：</b>热量会从高温处流向低温处。材料越会导热（k 大）、温差越大（ΔT 大）、墙越薄（L 小），单位面积上的热流密度就越大。</p>
+            <p><b>热阻：</b>R″ = L/k 相当于“墙对热量的阻力”。墙越厚、k 越小，热阻越大，热量越难通过。多层墙的总热阻就是各层热阻相加。</p>
+            <p class="fine-print">这里只考虑平壁内的一维稳态导热，忽略表面对流、辐射与接触热阻。所以“铜墙”的读数会很夸张——现实里表面换热会主导总热阻。</p>
+          </div>
+        </details>
+
+        <button class="try-note" type="button" id="heatTryBtn">
+          <span aria-hidden="true">⌁</span>
+          <span><b>试试看：</b>把材料依次换成铜和保温泡沫，热流密度差了多少个数量级？</span>
+        </button>
+      </article>
+    </section>
+
+    <section class="section container" aria-labelledby="ways-title">
+      <header class="section-head section-head--compact">
+        <div class="section-tag section-tag--dual"><span>03</span> THREE WAYS · 三种传热方式</div>
+        <h2 id="ways-title">热量其实有<span class="underline-heat">三条路</span>可走。</h2>
+        <p>上面玩的是导热。真实世界里，热量还会搭“对流的顺风车”，或者直接“辐射”过来。</p>
+      </header>
+
+      <div class="ways-grid">
+        <article class="way way--conduction">
+          <div class="way-top"><span class="way-no">A</span><span class="way-en">CONDUCTION</span></div>
+          <h3>热传导</h3>
+          <p class="way-lead">靠相邻分子碰撞、电子跑腿，把能量从高温处往低温处递过去。</p>
+          <p class="way-example"><span>常见现场</span>金属勺放进热汤，勺柄慢慢变烫。</p>
+        </article>
+        <article class="way way--convection">
+          <div class="way-top"><span class="way-no">B</span><span class="way-en">CONVECTION</span></div>
+          <h3>热对流</h3>
+          <p class="way-lead">流体自己动起来，把热量从一处搬到另一处。</p>
+          <p class="way-example"><span>常见现场</span>烧水时热水上升、冷水下沉；暖气让房间循环变暖。</p>
+        </article>
+        <article class="way way--radiation">
+          <div class="way-top"><span class="way-no">C</span><span class="way-en">RADIATION</span></div>
+          <h3>热辐射</h3>
+          <p class="way-lead">用电磁波送快递，不需要任何介质，在真空中也能跑。</p>
+          <p class="way-example"><span>常见现场</span>太阳把地球晒热；冬天站在火炉边，脸先暖了。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section container" id="facts" aria-labelledby="facts-title">
+      <header class="section-head section-head--compact">
+        <div class="section-tag section-tag--dual"><span>04</span> BRAIN SNACKS · 冷知识零食</div>
+        <h2 id="facts-title">点开一个，假装自己<span class="underline-fluid">早有耳闻</span>。</h2>
+        <p>都是能用今天这两根“入门积木”解释的小问题。拿去饭桌上唬人刚好。</p>
+      </header>
+
+      <div class="facts-grid">
+        <details class="fact fact--fluid">
+          <summary>
+            <span class="fact-label">流体</span>
+            <span class="fact-question">河道变窄的地方，为什么水更急？</span>
+            <span class="fact-toggle" aria-hidden="true">＋</span>
+          </summary>
+          <div class="fact-answer"><p>水基本不可压缩，窄处的截面积 A 小，同样的流量只能靠更大的速度 v 挤过去。又是 <b>A₁v₁ = A₂v₂</b> 在值班。漂流爱好者专挑窄口冲，原理没白学。</p></div>
+        </details>
+        <details class="fact fact--heat">
+          <summary>
+            <span class="fact-label">传热</span>
+            <span class="fact-question">金属摸起来更冷，是它温度更低吗？</span>
+            <span class="fact-toggle" aria-hidden="true">＋</span>
+          </summary>
+          <div class="fact-answer"><p>同一间屋子里的铁和木头温度差不多。金属的导热系数大，手一碰，热量被迅速带走，皮肤就报告“冷”。所以你感觉到的，常常是<b>导热快慢</b>，不是温度表读数。</p></div>
+        </details>
+        <details class="fact fact--heat">
+          <summary>
+            <span class="fact-label">传热</span>
+            <span class="fact-question">保温杯为什么既能保热，又能保冷？</span>
+            <span class="fact-toggle" aria-hidden="true">＋</span>
+          </summary>
+          <div class="fact-answer"><p>真空夹层几乎不给热传导和对流机会，再镀一层反光材料，把热辐射也挡回去。它减少的是<b>热量的流动</b>，而不是自带“冷”或“热”。</p></div>
+        </details>
+        <details class="fact fact--fluid">
+          <summary>
+            <span class="fact-label">流体</span>
+            <span class="fact-question">冬天放在室外的水管，为什么容易冻裂？</span>
+            <span class="fact-toggle" aria-hidden="true">＋</span>
+          </summary>
+          <div class="fact-answer"><p>水结冰时体积会膨胀，密度比水小。封闭管段里的冰一挤，内部压力升高，管子就可能在最薄弱的地方“砰”一下。想保住水管，记得先给它做好保温。</p></div>
+        </details>
+      </div>
+    </section>
+
+    <section class="section container" aria-labelledby="next-title">
+      <div class="next">
+        <div class="next-copy">
+          <div class="section-tag section-tag--dual"><span>05</span> NEXT MOVE · 下一步</div>
+          <h2 id="next-title">玩明白了，再决定<br class="mobile-break">要不要<span class="hl hl--dual">认真学下去</span>。</h2>
+          <p>两门课的入门路线其实很像：先抓守恒，再看变化，最后把“理想条件”一个个拿掉。</p>
+        </div>
+        <div class="roadmap">
+          <div class="roadmap-col roadmap-col--fluid">
+            <span class="roadmap-label">FLUID · 流体力学</span>
+            <ol>
+              <li><span>01</span>连续性方程</li>
+              <li><span>02</span>伯努利方程</li>
+              <li><span>03</span>黏性 · 雷诺数</li>
+              <li><span>04</span>管流与沿程损失</li>
+            </ol>
+          </div>
+          <div class="roadmap-col roadmap-col--heat">
+            <span class="roadmap-label">HEAT · 传热学</span>
+            <ol>
+              <li><span>01</span>导热与热阻</li>
+              <li><span>02</span>对流换热</li>
+              <li><span>03</span>热辐射</li>
+              <li><span>04</span>换热器与综合传热</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <a class="brand brand--footer" href="#top">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="brand-text"><strong>流热实验室</strong><small>FLOW / HEAT LAB</small></span>
+        </a>
+        <p>给好奇的工科生，一点点看得见的物理。</p>
+      </div>
+      <div class="footer-right">
+        <p>一个无外链依赖的纯静态小站 · HTML / CSS / JavaScript</p>
+        <p><a href="https://github.com/A12JI2026/flow-heat-lab" target="_blank" rel="noreferrer">在 GitHub 上看源码 <span aria-hidden="true">↗</span></a></p>
+      </div>
+    </div>
+  </footer>
+
+  <noscript><div class="noscript">交互实验需要启用 JavaScript，才能看到流体和热量动起来。</div></noscript>
+</body>
+</html>
